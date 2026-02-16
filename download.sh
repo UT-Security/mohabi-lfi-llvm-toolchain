@@ -1,7 +1,10 @@
 #!/bin/sh
 
 if [ ! -d lfi-runtime ]; then
-    git clone https://github.com/lfi-project/lfi-runtime
+    git clone https://github.com/lfi-project/lfi-runtime -b lfi-scs && \
+    cd lfi-runtime && \
+    git apply ../patches/lfi-runtime-getpid.patch && \
+    cd ../
 fi
 
 if [ ! -d lfi-rewriter ]; then
@@ -17,9 +20,10 @@ if [ ! -d lfi-bind ]; then
 fi
 
 if [ ! -d llvm-project ]; then
-    git clone https://github.com/lfi-project/llvm-project --depth 1 -b lfi-patchset/x86_64-pr && \
+    git clone https://github.com/lfi-project/llvm-project --depth 1 -b x86_64-lfi-cfi && \
     cd llvm-project && \
     git apply ../patches/llvm-project-lfi-vendor-triple.patch && \
+    git apply ../patches/llvm-project-lfi-tls-model.patch && \
     cd ../
 fi
 

@@ -3,4 +3,3 @@ download-ci-llvm = false
 
 [target.x86_64-lfi-linux-musl]
 musl-root = "__PREFIX__/sysroot/usr"
-llvm-config = "__PREFIX__/bin/llvm-config"

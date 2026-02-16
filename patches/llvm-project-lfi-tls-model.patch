@@ -1,0 +1,36 @@
+diff --git a/llvm/include/llvm/TargetParser/Triple.h b/llvm/include/llvm/TargetParser/Triple.h
+index 8cd9def34..9c9b6b78c 100644
+--- a/llvm/include/llvm/TargetParser/Triple.h
++++ b/llvm/include/llvm/TargetParser/Triple.h
+@@ -1214,7 +1212,8 @@ public:
+ 
+   /// True if the target uses TLSDESC by default.
+   bool hasDefaultTLSDESC() const {
+-    return isAArch64() || (isAndroid() && isRISCV64()) || isOSFuchsia();
++    return isAArch64() || (isAndroid() && isRISCV64()) || isOSFuchsia() ||
++           (isX86() && isLFI());
+   }
+ 
+   /// Tests whether the target uses -data-sections as default.
+diff --git a/llvm/lib/Target/X86/X86ISelLowering.cpp b/llvm/lib/Target/X86/X86ISelLowering.cpp
+index 3f1db1a50..6afa729ae 100644
+--- a/llvm/lib/Target/X86/X86ISelLowering.cpp
++++ b/llvm/lib/Target/X86/X86ISelLowering.cpp
+@@ -19869,6 +19869,17 @@ X86TargetLowering::LowerGlobalTLSAddress(SDValue Op, SelectionDAG &DAG) const {
+ 
+   if (Subtarget.isTargetELF()) {
+     TLSModel::Model model = DAG.getTarget().getTLSModel(GV);
++    // LFI does not support dlopen, so all TLS is statically resolved.
++    // Upgrade dynamic models to avoid TLSDESC indirect calls.
++    if (Subtarget.isLFI()) {
++      bool IsPIE = GV->getParent()->getPIELevel() != PIELevel::Default;
++      bool IsSharedLibrary =
++          DAG.getTarget().getRelocationModel() == Reloc::PIC_ && !IsPIE;
++      if (model == TLSModel::GeneralDynamic)
++        model = TLSModel::InitialExec;
++      else if (model == TLSModel::LocalDynamic)
++        model = IsSharedLibrary ? TLSModel::InitialExec : TLSModel::LocalExec;
++    }
+     switch (model) {
+       case TLSModel::GeneralDynamic:
+         if (Subtarget.is64Bit()) {
