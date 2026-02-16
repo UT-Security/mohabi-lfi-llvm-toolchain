@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -ex
+
+PREFIX=$1
+
+cp rust-bootstrap.toml rust/config.toml
+sed -i "s|__PREFIX__|$PREFIX|" rust/config.toml
+
+cd rust
+./x build --target x86_64-unknown-linux-gnu
+./x build --stage 1 --target x86_64-unknown-linux-gnu,x86_64-lfi-linux-musl library
+mv build/host/stage1 $PREFIX/lfi-rust

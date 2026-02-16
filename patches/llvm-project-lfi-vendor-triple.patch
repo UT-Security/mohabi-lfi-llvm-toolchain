@@ -1,0 +1,97 @@
+diff --git a/llvm/include/llvm/TargetParser/Triple.h b/llvm/include/llvm/TargetParser/Triple.h
+index 8cd9def34..9ffc90c9a 100644
+--- a/llvm/include/llvm/TargetParser/Triple.h
++++ b/llvm/include/llvm/TargetParser/Triple.h
+@@ -153,9 +153,6 @@ public:
+ 
+     AArch64SubArch_arm64e,
+     AArch64SubArch_arm64ec,
+-    AArch64SubArch_lfi,
+-
+-    X8664SubArch_lfi,
+ 
+     KalimbaSubArch_v3,
+     KalimbaSubArch_v4,
+@@ -205,6 +202,7 @@ public:
+     OpenEmbedded,
+     Intel,
+     Meta,
++    LFI,
+     LastVendorType = Meta
+   };
+   enum OSType {
+@@ -944,9 +942,9 @@ public:
+   /// Tests whether the target is LFI.
+   bool isLFI() const {
+     return (getArch() == Triple::aarch64 &&
+-            getSubArch() == Triple::AArch64SubArch_lfi) ||
++            getVendor() == Triple::LFI) ||
+            (getArch() == Triple::x86_64 &&
+-            getSubArch() == Triple::X8664SubArch_lfi);
++            getVendor() == Triple::LFI);
+   }
+ 
+   /// Tests whether the target supports the EHABI exception
+diff --git a/llvm/lib/TargetParser/Triple.cpp b/llvm/lib/TargetParser/Triple.cpp
+index e402c0daa..67307efaf 100644
+--- a/llvm/lib/TargetParser/Triple.cpp
++++ b/llvm/lib/TargetParser/Triple.cpp
+@@ -116,12 +116,6 @@ StringRef Triple::getArchName(ArchType Kind, SubArchType SubArch) {
+       return "arm64ec";
+     if (SubArch == AArch64SubArch_arm64e)
+       return "arm64e";
+-    if (SubArch == AArch64SubArch_lfi)
+-      return "aarch64_lfi";
+-    break;
+-  case Triple::x86_64:
+-    if (SubArch == X8664SubArch_lfi)
+-      return "x86_64_lfi";
+     break;
+   case Triple::spirv:
+     switch (SubArch) {
+@@ -287,6 +281,8 @@ StringRef Triple::getVendorTypeName(VendorType Kind) {
+   case SUSE: return "suse";
+   case Meta:
+     return "meta";
++  case LFI:
++    return "lfi";
+   }
+ 
+   llvm_unreachable("Invalid VendorType!");
+@@ -591,7 +587,6 @@ static Triple::ArchType parseArch(StringRef ArchName) {
+           // FIXME: Do we need to support these?
+           .Cases({"i786", "i886", "i986"}, Triple::x86)
+           .Cases({"amd64", "x86_64", "x86_64h"}, Triple::x86_64)
+-          .Case("x86_64_lfi", Triple::x86_64)
+           .Cases({"powerpc", "powerpcspe", "ppc", "ppc32"}, Triple::ppc)
+           .Cases({"powerpcle", "ppcle", "ppc32le"}, Triple::ppcle)
+           .Cases({"powerpc64", "ppu", "ppc64"}, Triple::ppc64)
+@@ -601,7 +596,6 @@ static Triple::ArchType parseArch(StringRef ArchName) {
+           .Case("aarch64", Triple::aarch64)
+           .Case("aarch64_be", Triple::aarch64_be)
+           .Case("aarch64_32", Triple::aarch64_32)
+-          .Case("aarch64_lfi", Triple::aarch64)
+           .Case("arc", Triple::arc)
+           .Case("arm64", Triple::aarch64)
+           .Case("arm64_32", Triple::aarch64_32)
+@@ -702,6 +696,7 @@ static Triple::VendorType parseVendor(StringRef VendorName) {
+       .Case("oe", Triple::OpenEmbedded)
+       .Case("intel", Triple::Intel)
+       .Case("meta", Triple::Meta)
++      .Case("lfi", Triple::LFI)
+       .Default(Triple::UnknownVendor);
+ }
+ 
+@@ -840,12 +835,6 @@ static Triple::SubArchType parseSubArch(StringRef SubArchName) {
+   if (SubArchName == "arm64ec")
+     return Triple::AArch64SubArch_arm64ec;
+ 
+-  if (SubArchName == "aarch64_lfi")
+-    return Triple::AArch64SubArch_lfi;
+-
+-  if (SubArchName == "x86_64_lfi")
+-    return Triple::X8664SubArch_lfi;
+-
+   if (SubArchName.starts_with("spirv"))
+     return StringSwitch<Triple::SubArchType>(SubArchName)
+         .EndsWith("v1.0", Triple::SPIRVSubArch_v10)

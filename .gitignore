@@ -9,6 +9,7 @@ musl
 llvm-project
 mimalloc
 linux
+rust
 lfi-runtime
 lfi-rewriter
 lfi-verifier

@@ -1,7 +1,26 @@
 #!/bin/sh
 
+if [ ! -d lfi-runtime ]; then
+    git clone https://github.com/lfi-project/lfi-runtime
+fi
+
+if [ ! -d lfi-rewriter ]; then
+    git clone https://github.com/lfi-project/lfi-rewriter
+fi
+
+if [ ! -d lfi-verifier ]; then
+    git clone https://github.com/lfi-project/lfi-verifier
+fi
+
+if [ ! -d lfi-bind ]; then
+    git clone https://github.com/lfi-project/lfi-bind
+fi
+
 if [ ! -d llvm-project ]; then
-    git clone https://github.com/lfi-project/llvm-project --depth 1 -b lfi-patchset/aarch64-pr-3-full
+    git clone https://github.com/lfi-project/llvm-project --depth 1 -b lfi-patchset/x86_64-pr && \
+    cd llvm-project && \
+    git apply ../patches/llvm-project-lfi-vendor-triple.patch && \
+    cd ../
 fi
 
 if [ ! -d musl ]; then
@@ -14,4 +33,8 @@ fi
 
 if [ ! -d mimalloc ]; then
     git clone https://github.com/microsoft/mimalloc -b v3.0.1
+fi
+
+if [ ! -d rust ]; then
+    git clone https://github.com/zyedidia/rust.git --depth 1 -b lfi
 fi
