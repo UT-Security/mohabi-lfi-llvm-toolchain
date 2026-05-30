@@ -1,5 +1,4 @@
-[llvm]
-download-ci-llvm = false
+llvm.download-ci-llvm = false
 
-[target.x86_64-lfi-linux-musl]
+[target.aarch64-lfi-linux-musl]
 musl-root = "__PREFIX__/sysroot/usr"

@@ -1,0 +1,13 @@
+diff --git a/llvm/lib/Target/AArch64/MCTargetDesc/AArch64MCLFIRewriter.cpp b/llvm/lib/Target/AArch64/MCTargetDesc/AArch64MCLFIRewriter.cpp
+index 4dc295c91..d87d70ee1 100644
+--- a/llvm/lib/Target/AArch64/MCTargetDesc/AArch64MCLFIRewriter.cpp
++++ b/llvm/lib/Target/AArch64/MCTargetDesc/AArch64MCLFIRewriter.cpp
+@@ -33,7 +33,7 @@ static cl::opt<bool>
+ static cl::opt<unsigned>
+     LFISandboxBits("aarch64-lfi-sandbox-bits", cl::Hidden,
+                    cl::desc("Number of address bits for LFI large sandbox"),
+-                   cl::init(32));
++                   cl::init(40));
+ 
+ // LFI reserved registers.
+ static constexpr MCRegister LFIBaseReg = AArch64::X27;

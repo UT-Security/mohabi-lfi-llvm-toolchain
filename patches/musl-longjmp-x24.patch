@@ -1,0 +1,13 @@
+diff --git a/src/setjmp/aarch64/longjmp.S b/src/setjmp/aarch64/longjmp.S
+index 76dc0c8c..cf0ed0cc 100644
+--- a/src/setjmp/aarch64/longjmp.S
++++ b/src/setjmp/aarch64/longjmp.S
+@@ -9,7 +9,7 @@ longjmp:
+ 	ldp x19, x20, [x0,#0]
+ 	ldp x21, x22, [x0,#16]
+ #ifdef __LFI__
+-	ldp x23, x24, [x0,#32]
++	ldr x23, [x0,#32]
+ #endif
+ #ifndef __LFI__
+ 	ldp x23, x24, [x0,#32]
