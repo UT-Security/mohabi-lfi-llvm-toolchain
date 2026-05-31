@@ -1,4 +1,16 @@
 llvm.download-ci-llvm = false
 
 [target.aarch64-lfi-linux-musl]
+cc      = "__PREFIX__/bin/clang"
+cxx     = "__PREFIX__/bin/clang++"
+ar      = "__PREFIX__/bin/llvm-ar"
+linker  = "__PREFIX__/bin/clang"
 musl-root = "__PREFIX__/sysroot/usr"
+
+[target.aarch64-unknown-linux-musl]
+cc      = "__PREFIX__/bin/clang"
+cxx     = "__PREFIX__/bin/clang++"
+ar      = "__PREFIX__/bin/llvm-ar"
+linker  = "__PREFIX__/bin/clang"
+musl-root = "__PREFIX__/sysroot/usr"
+
