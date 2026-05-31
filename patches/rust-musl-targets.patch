@@ -1,0 +1,56 @@
+diff --git a/compiler/rustc_target/src/spec/targets/aarch64_unknown_linux_musl.rs b/compiler/rustc_target/src/spec/targets/aarch64_unknown_linux_musl.rs
+index 4fefdfa5c5e..ae0322214d2 100644
+--- a/compiler/rustc_target/src/spec/targets/aarch64_unknown_linux_musl.rs
++++ b/compiler/rustc_target/src/spec/targets/aarch64_unknown_linux_musl.rs
+@@ -1,4 +1,7 @@
+-use crate::spec::{SanitizerSet, StackProbeType, Target, TargetOptions, base};
++use crate::spec::{
++    Cc, LinkSelfContainedDefault, LinkerFlavor, Lld, SanitizerSet, StackProbeType, Target,
++    TargetOptions, TlsModel, base,
++};
+ 
+ pub(crate) fn target() -> Target {
+     let mut base = base::linux_musl::opts();
+@@ -14,6 +17,15 @@ pub(crate) fn target() -> Target {
+ 
+     // FIXME(compiler-team#422): musl targets should be dynamically linked by default.
+     base.crt_static_default = true;
++    base.dynamic_linking = false;
++    base.requires_lto = true;
++    base.obj_is_bitcode = true;
++    base.linker = Some("aarch64-linux-gnu-gcc".into());
++    base.post_link_args =
++        TargetOptions::link_args(LinkerFlavor::Gnu(Cc::Yes, Lld::No), &["-lgcc_eh"]);
++    base.static_position_independent_executables = true;
++    base.link_self_contained = LinkSelfContainedDefault::False;
++    base.tls_model = TlsModel::InitialExec;
+ 
+     Target {
+         llvm_target: "aarch64-unknown-linux-musl".into(),
+diff --git a/compiler/rustc_target/src/spec/targets/x86_64_unknown_linux_musl.rs b/compiler/rustc_target/src/spec/targets/x86_64_unknown_linux_musl.rs
+index 8dcdc5be8a9..8958df5e360 100644
+--- a/compiler/rustc_target/src/spec/targets/x86_64_unknown_linux_musl.rs
++++ b/compiler/rustc_target/src/spec/targets/x86_64_unknown_linux_musl.rs
+@@ -1,4 +1,7 @@
+-use crate::spec::{Cc, LinkerFlavor, Lld, SanitizerSet, StackProbeType, Target, base};
++use crate::spec::{
++    Cc, LinkSelfContainedDefault, LinkerFlavor, Lld, SanitizerSet, StackProbeType, Target,
++    TargetOptions, TlsModel, base,
++};
+ 
+ pub(crate) fn target() -> Target {
+     let mut base = base::linux_musl::opts();
+@@ -16,6 +19,13 @@ pub(crate) fn target() -> Target {
+     base.supports_xray = true;
+     // FIXME(compiler-team#422): musl targets should be dynamically linked by default.
+     base.crt_static_default = true;
++    base.requires_lto = true;
++    base.obj_is_bitcode = true;
++    base.linker = Some("x86_64-lfi-linux-musl-gcc".into());
++    base.post_link_args =
++        TargetOptions::link_args(LinkerFlavor::Gnu(Cc::Yes, Lld::No), &["-lgcc_eh"]);
++    base.link_self_contained = LinkSelfContainedDefault::False;
++    base.tls_model = TlsModel::InitialExec;
+ 
+     Target {
+         llvm_target: "x86_64-unknown-linux-musl".into(),
