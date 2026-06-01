@@ -45,6 +45,7 @@ index 8dcdc5be8a9..8958df5e360 100644
      // FIXME(compiler-team#422): musl targets should be dynamically linked by default.
      base.crt_static_default = true;
 +    base.requires_lto = true;
++    base.dynamic_linking = false;
 +    base.obj_is_bitcode = true;
 +    base.linker = Some("x86_64-lfi-linux-musl-gcc".into());
 +    base.post_link_args =

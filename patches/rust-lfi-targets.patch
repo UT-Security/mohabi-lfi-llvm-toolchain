@@ -77,6 +77,7 @@ index 00000000000..43c4ed1b705
 +        | SanitizerSet::MEMORY
 +        | SanitizerSet::THREAD;
 +    base.supports_xray = true;
++    base.dynamic_linking = false;
 +    base.requires_lto = true;
 +    base.obj_is_bitcode = true;
 +    base.linker = Some("x86_64-lfi-linux-musl-gcc".into());

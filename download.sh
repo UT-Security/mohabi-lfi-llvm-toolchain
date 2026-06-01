@@ -8,10 +8,9 @@ if [ ! -d lfi-runtime ]; then
 fi
 
 if [ ! -d llvm-project ]; then
-    git clone https://github.com/lfi-project/llvm-project --depth 1 -b lfi/aarch64-large && \
+    git clone https://github.com/lfi-project/llvm-project --depth 1 -b lfi/x86_64-large && \
     cd llvm-project && \
     git apply ../patches/llvm-project-lfi-vendor-triple.patch && \
-    git apply ../patches/llvm-project-sandbox-bits-default.patch && \
     cd ../
 fi
 
