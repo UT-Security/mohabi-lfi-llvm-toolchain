@@ -9,8 +9,8 @@ set -ex
 
 MARCH=$1
 
-rm -rf $1-lfi-tools
-mkdir -p $1-lfi-tools
+# rm -rf $1-lfi-tools
+# mkdir -p $1-lfi-tools
 ./build-lfi-tools.sh $PWD/$1-lfi-tools $1
 
 export PATH=$PWD/$1-lfi-tools/bin:$PATH

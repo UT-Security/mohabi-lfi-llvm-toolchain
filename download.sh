@@ -1,7 +1,9 @@
 #!/bin/sh
 
 if [ ! -d lfi-runtime ]; then
-    git clone https://github.com/lfi-project/lfi-runtime -b master && \
+    # git clone https://github.com/lfi-project/lfi-runtime -b master && \
+    # git clone https://github.com/UT-Security/lfi-runtime -b mohabi-large-sandbox && \
+    git clone https://github.com/UT-Security/lfi-runtime -b mohabi-x64-large && \
     cd lfi-runtime && \
     git apply ../patches/lfi-runtime-getpid.patch && \
     cd ../
