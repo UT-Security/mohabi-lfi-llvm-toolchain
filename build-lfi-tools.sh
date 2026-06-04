@@ -7,7 +7,7 @@ MARCH=$2
 
 cd lfi-runtime
 rm -rf build
-meson setup build --cross-file toolchains/$MARCH-linux-clang.meson --libdir=lib --prefix=$PREFIX -Dstatic_lfi_run=true -Dlarge_sandbox=true
+meson setup build --cross-file toolchains/$MARCH-linux-clang.meson --libdir=lib --prefix=$PREFIX -Dstatic_lfi_run=true -Dlarge_sandbox=true -Dsingle_sandbox=true -Dstores_only=true -Dctxreg_alt=true
 cd build
 ninja install
 cd ../..
