@@ -28,7 +28,7 @@ if [ ! -d rust ]; then
     git clone -b 1.85.0 https://github.com/rust-lang/rust.git && \
     cd rust && \
     git apply ../patches/rust-lfi-targets.patch && \
-    git apply ../patches/rust-musl-targets.patch && \
+    git apply --recount ../patches/rust-musl-targets.patch && \
     git apply ../patches/rust-cc-version.patch && \
     cd ../
 fi
